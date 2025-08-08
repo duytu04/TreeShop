@@ -1,0 +1,37 @@
+/* 
+
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.container { padding: 20px; }
+.form-container { display: flex; align-items: center; gap: 20px; }
+.form-group { margin-bottom: 15px; flex: 1; }
+.form-group label { display: block; }
+.form-group input, .form-group textarea { width: 100%; padding: 8px; margin-top: 5px; }
+.add-btn { background: #8A9A5B; color: white; border: none; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+.reset-btn { background: #A52A2A; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+.preview-image { flex: 1; }
+.preview-image img { max-width: 100%; height: auto; border: 1px solid #ddd; padding: 5px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+.action-btn { border: none; padding: 5px 10px; margin-right: 5px; cursor: pointer; width: 35px; height: 35px; text-align: center; font-size: 18px; }
+.edit-btn { background: #FFA500; color: white; }
+.delete-btn { background: #FF0000; color: white; }
+.content { padding: 20px; text-align: center; } */
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.container { padding: 20px; }
+.form-container { display: flex; align-items: flex-start; gap: 20px; }
+.preview-image { flex: 1; max-width: 300px; }
+.preview-image img { max-width: 100%; height: auto; border: 1px solid #ddd; padding: 5px; }
+.form-group-wrapper { flex: 2; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; color: #666; }
+.form-group input, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.form-group textarea { resize: vertical; }
+.button-group { display: flex; gap: 10px; margin-top: 10px; }
+.add-btn { background: #8A9A5B; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+.reset-btn { background: #A52A2A; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+.action-btn { border: none; padding: 5px 10px; margin-right: 5px; cursor: pointer; width: 35px; height: 35px; text-align: center; font-size: 18px; }
+.edit-btn { background: #FFA500; color: white; }
+.delete-btn { background: #FF0000; color: white; }
+.content { padding: 20px; text-align: center; }

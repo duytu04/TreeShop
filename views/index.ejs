@@ -1,0 +1,239 @@
+<!-- 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tree Shop</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <div class="container">
+    <h1 style="text-align: center;">Tree Shop</h1>
+    <div class="form-container">
+      <div class="form-group">
+        <label>Tree Name</label>
+        <input type="text" id="treename">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="description" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Image</label>
+        <input type="text" id="image" placeholder="D:/image/phonglan.png">
+      </div>
+      <button class="add-btn" onclick="addTree()">Add</button>
+      <button class="reset-btn" onclick="resetForm()">Reset</button>
+      <div class="preview-image">
+        <img src="<%= trees.length > 0 ? trees[0].image || 'D:/image/phonglan.png' : 'D:/image/phonglan.png' %>" alt="Preview" id="preview">
+      </div>
+    </div>
+
+    <hr>
+    <table>
+      <tr style="background: #8A9A5B; color: white;">
+        <th>STT</th>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+      <% trees.forEach((tree, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= tree.treename %></td>
+          <td><img src="<%= tree.image %>" alt="<%= tree.treename %>" style="width: 100px;"></td>
+          <td><%= tree.description %></td>
+          <td>
+            <button class="action-btn edit-btn" onclick="editTree('<%= tree._id %>', '<%= tree.treename %>', '<%= tree.description %>', '<%= tree.image %>')">🖉</button>
+            <button class="action-btn delete-btn" onclick="deleteTree('<%= tree._id %>')">🗑️</button>
+          </td>
+        </tr>
+      <% }); %>
+    </table>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    function addTree() {
+      const treename = document.getElementById('treename').value;
+      const description = document.getElementById('description').value;
+      const image = document.getElementById('image').value;
+      if (!treename || !description) {
+        alert('Tên cây và mô tả là bắt buộc');
+        return;
+      }
+      fetch('/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `treename=${encodeURIComponent(treename)}&description=${encodeURIComponent(description)}&image=${encodeURIComponent(image)}`
+      }).then(() => location.reload());
+    }
+
+    function resetForm() {
+      document.getElementById('treename').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('image').value = '';
+    }
+
+    function editTree(id, treename, description, image) {
+      document.getElementById('treename').value = treename;
+      document.getElementById('description').value = description;
+      document.getElementById('image').value = image;
+      document.querySelector('.add-btn').onclick = function() {
+        updateTree(id);
+      };
+      document.querySelector('.add-btn').textContent = 'Cập nhật';
+    }
+
+    function updateTree(id) {
+      const treename = document.getElementById('treename').value;
+      const description = document.getElementById('description').value;
+      const image = document.getElementById('image').value;
+      if (!treename || !description) {
+        alert('Tên cây và mô tả là bắt buộc');
+        return;
+      }
+      fetch(`/update/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `treename=${encodeURIComponent(treename)}&description=${encodeURIComponent(description)}&image=${encodeURIComponent(image)}`
+      }).then(() => location.reload());
+    }
+
+    function deleteTree(id) {
+      if (confirm('Bạn có chắc muốn xóa cây này?')) {
+        fetch(`/delete/${id}`, {
+          method: 'POST'
+        }).then(() => location.reload());
+      }
+    }
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tree Shop</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <div class="container">
+    <h1 style="text-align: center;">Tree Shop</h1>
+    <div class="form-container">
+      <div class="preview-image">
+        <img src="<%= trees.length > 0 ? trees[0].image || 'D:/image/phonglan.png' : 'D:/image/phonglan.png' %>" alt="Preview" id="preview">
+      </div>
+      <div class="form-group-wrapper">
+        <div class="form-group">
+          <label>Tree Name</label>
+          <input type="text" id="treename" placeholder="Phong lan">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="4" placeholder="Nhắc đến cây phong lan, nguời ta thường nghĩ ngay đến sự kiêu sa, quyến rũ cùng vẻ đẹp mềm mại, uyển chuyển của những chùm hoa đep đung đưa trong gió..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image</label>
+          <input type="text" id="image" placeholder="link ảnh">
+        </div>
+        <div class="button-group">
+          <button class="add-btn" onclick="addTree()">Add</button>
+          <button class="reset-btn" onclick="resetForm()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <table>
+      <tr style="background: #8A9A5B; color: white;">
+        <th>STT</th>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+      <% trees.forEach((tree, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= tree.treename %></td>
+          <td><img src="<%= tree.image %>" alt="<%= tree.treename %>" style="width: 100px;"></td>
+          <td><%= tree.description %></td>
+          <td>
+            <button class="action-btn edit-btn" onclick="editTree('<%= tree._id %>', '<%= tree.treename %>', '<%= tree.description %>', '<%= tree.image %>')">🖉</button>
+            <button class="action-btn delete-btn" onclick="deleteTree('<%= tree._id %>')">🗑️</button>
+          </td>
+        </tr>
+      <% }); %>
+    </table>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    function addTree() {
+      const treename = document.getElementById('treename').value;
+      const description = document.getElementById('description').value;
+      const image = document.getElementById('image').value;
+      if (!treename || !description) {
+        alert('Tên cây và mô tả là bắt buộc');
+        return;
+      }
+      fetch('/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `treename=${encodeURIComponent(treename)}&description=${encodeURIComponent(description)}&image=${encodeURIComponent(image)}`
+      }).then(() => location.reload());
+    }
+
+    function resetForm() {
+      document.getElementById('treename').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('image').value = '';
+    }
+
+    function editTree(id, treename, description, image) {
+      document.getElementById('treename').value = treename;
+      document.getElementById('description').value = description;
+      document.getElementById('image').value = image;
+      document.querySelector('.add-btn').onclick = function() {
+        updateTree(id);
+      };
+      document.querySelector('.add-btn').textContent = 'Cập nhật';
+    }
+
+    function updateTree(id) {
+      const treename = document.getElementById('treename').value;
+      const description = document.getElementById('description').value;
+      const image = document.getElementById('image').value;
+      if (!treename || !description) {
+        alert('Tên cây và mô tả là bắt buộc');
+        return;
+      }
+      fetch(`/update/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `treename=${encodeURIComponent(treename)}&description=${encodeURIComponent(description)}&image=${encodeURIComponent(image)}`
+      }).then(() => location.reload());
+    }
+
+    function deleteTree(id) {
+      if (confirm('Bạn có chắc muốn xóa cây này?')) {
+        fetch(`/delete/${id}`, {
+          method: 'POST'
+        }).then(() => location.reload());
+      }
+    }
+  </script>
+</body>
+</html>
